@@ -1,10 +1,10 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 
-class ExampleMod : GameModification
+class TurnclockMod : GameModification
 {
     Harmony _harmony;
 
-    public ExampleMod(Mod p_mod) : base(p_mod)
+    public TurnclockMod(Mod p_mod) : base(p_mod)
     {
         Log("Registering...");
     }

@@ -1,7 +1,7 @@
-Hex of Steel – Template Mod for Harmony
+Hex of Steel – Turnclock Mod for Harmony
 ====================================================================
 
-This template project contains the very basics necessary for creating mods for Hex of Steel using the Harmony library.
+This Turnclock mod project contains the very basics necessary for creating mods for Hex of Steel using the Harmony library.
 Mods allow you to change or extend the game’s behavior without touching the original game files.
 
 ====================================================================
