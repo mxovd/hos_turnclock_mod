@@ -39,7 +39,7 @@ def main() -> None:
     root = Path(__file__).resolve().parent.parent
     manifest_path = root / "Manifest.json"
     project_path = root / "TurnclockMod.csproj"
-    output_dll = root / "output" / "net48" / "HosPingMod.dll"
+    output_dll = root / "output" / "net48" / "TurnclockMod.dll"
     package_root = root / "package"
     assets_dir = root / "assets"
     # thumbnail_src = assets_dir / "Thumbnail.jpg"
