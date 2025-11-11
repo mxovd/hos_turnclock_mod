@@ -80,4 +80,12 @@
 
   </ItemGroup>
 
+  <!-- Exclude decompiled sources from the project build -->
+  <ItemGroup>
+    <Compile Remove="decompiled/**/*.cs" />
+    <None Remove="decompiled/**" />
+    <EmbeddedResource Remove="decompiled/**" />
+    <Content Remove="decompiled/**" />
+  </ItemGroup>
+
 </Project>
