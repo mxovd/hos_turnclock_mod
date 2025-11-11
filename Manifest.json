@@ -1,0 +1,8 @@
+{
+    "modName": "Turnclock Mod",
+    "modVersion": "0.0.1",
+    "modAuthor": "mxovd",
+    "supportedGameVersion": "8.0.7+",
+    "dependencies": "HarmonyCore",
+    "modDescription": "Sets a time limit for a player's turn in Hex of Steel."
+}
