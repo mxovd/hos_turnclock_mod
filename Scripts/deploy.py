@@ -1,12 +1,30 @@
 #!/usr/bin/env python3
-"""Build and package the Hos Ping Mod for distribution."""
+"""Build and optionally install the Turnclock Mod for distribution."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import subprocess
 from pathlib import Path
+
+
+HEX_OF_STEEL_MOD_DIR = (
+    Path.home()
+    / ".var/app/com.valvesoftware.Steam/config/unity3d/War Frogs Studio/Hex of Steel/MODS"
+)
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "-i",
+        "--install",
+        action="store_true",
+        help="Deploy the freshly built Turnclock Mod into the Hex of Steel mods directory.",
+    )
+    return parser.parse_args(argv)
 
 
 def run(command: list[str], *, cwd: Path) -> None:
@@ -35,13 +53,28 @@ def compute_package_dir(package_root: Path, mod_version: str) -> Path:
     return package_root / f"{prefix}{next_index}"
 
 
-def main() -> None:
+def install_package(target_root: Path, install_dir: Path = HEX_OF_STEEL_MOD_DIR) -> Path:
+    if not target_root.exists():
+        raise SystemExit(f"Package folder not found at {target_root}")
+
+    install_dir.mkdir(parents=True, exist_ok=True)
+    install_target = install_dir / target_root.name
+
+    if install_target.exists():
+        shutil.rmtree(install_target)
+
+    shutil.copytree(target_root, install_target)
+    return install_target
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = parse_args(argv)
     root = Path(__file__).resolve().parent.parent
     manifest_path = root / "Manifest.json"
     project_path = root / "TurnclockMod.csproj"
     output_dll = root / "output" / "net48" / "TurnclockMod.dll"
     package_root = root / "package"
-    assets_dir = root / "assets"
+    # assets_dir = root / "assets"
     # thumbnail_src = assets_dir / "Thumbnail.jpg"
     # ping_sound_src = assets_dir / "ping_1.ogg"
 
@@ -83,6 +116,10 @@ def main() -> None:
     #     shutil.copy2(ping_sound_src, sounds_attack_dir / ping_sound_src.name)
 
     print(f"Package created at {package_dir}")
+
+    if args.install:
+        install_path = install_package(target_root)
+        print(f"Installed Turnclock Mod to {install_path}")
 
 
 if __name__ == "__main__":
